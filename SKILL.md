@@ -1,9 +1,9 @@
 ---
-name: prep-course-review
+name: flash-learning
 description: 大学课程期末复习准备工作流：收集课程资料（PPT、课程说明、考试大纲、往年试卷、评课社区/课程主页，引导用户登录后由 AI 自动搜集）→ 用并行子智能体生成 ai阅读 版 Markdown（课件逐页切片+渲染图；试卷内嵌答案/校勘/图示转写，有官方答案时答案另存独立 md；大纲）并由独立子智能体审查 → 按「数理逻辑与图论」风格撰写教学 HTML 课件（以考试大纲为范围、按 PPT 顺序、穿插例题与真题、大量 SVG 图、难点配交互小模块）→ 无官方答案的试卷在课程 HTML 做完后询问用户，同意后每卷一子智能体按步骤给分制作标答 HTML（画图有助理解必须画 SVG）+ ai阅读 md 并独立审查 → 统计各章分值占比更新 index 导航按钮旁徽标 → 询问用户后草拟或合并 AGENTS.md（背景/现状/路由/回答流程）。Use when starting exam review for a new course, importing course materials, building ai阅读 markdown, writing 课件HTML teaching pages, making past-paper answer pages, or drafting/merging AGENTS.md.
 ---
 
-# 课程期末复习准备工作流（prep-course-review）
+# 课程期末复习准备工作流（flash-learning）
 
 把一门课的期末复习从零搭好：资料收集 → ai阅读（AI 速查版 md）→ 教学 HTML 课件 →（可选）往年试卷标答 HTML+md 与分值占比徽标 → AGENTS.md。
 每阶段结束向用户汇报进展，再进入下一阶段。

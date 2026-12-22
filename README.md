@@ -1,15 +1,15 @@
-# prep-course-review
+# Flash-learning
 
 一门课从零搭好期末复习的 Skill：搜集课程资料 → 生成 `ai阅读` 版 Markdown → 撰写教学 HTML 课件 →（可选）补往年试卷标答与分值占比 → 草拟/合并 `AGENTS.md`。
 
 ## 安装
 
-把本仓库放进 skills 目录（任选其一）：
+把本仓库克隆为 skills 下的 `flash-learning` 文件夹（任选其一）：
 
-- 用户级：`~/.qoder-cn/skills/prep-course-review/`（Windows：`C:\Users\<你>\.qoder-cn\skills\prep-course-review\`）
-- 项目级：`<项目>/.qoder/skills/prep-course-review/`
+- 用户级：`~/.qoder-cn/skills/flash-learning/`（Windows：`C:\Users\<你>\.qoder-cn\skills\flash-learning\`）
+- 项目级：`<项目>/.qoder/skills/flash-learning/`
 
-重启会话或 `/skills reload` 后，用 `/prep-course-review` 调用。
+重启会话或 `/skills reload` 后，用 `/flash-learning` 调用。
 
 ## 用法
 
