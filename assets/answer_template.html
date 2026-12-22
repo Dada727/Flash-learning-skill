@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- 试卷标答 HTML 模板（样式取自「数理逻辑与图论」试卷/<年>（答案）.html）。
+     替换：课程名、卷名、满分口径；按题复制 .q 块。
+     要点：每题 .q 两列（.qmain 题干 / .qans 答案）；大题每步一个 .step（.stxt + .spt（n）），
+     .spsum 合计 == 该题分值；.memo 写备注/校勘/校验；画图有助理解必须画 figure.fig > svg（编号 图 X-N）。
+     单文件离线、无外部引用；数学用 .m 与 Unicode，禁止 $...$ LaTeX。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>〈卷名〉 · 试卷答案与解析 · 〈课程名〉</title>
+<style>
+:root{
+  --bg:#f5f7fb;--card:#fff;--ink:#1b2430;--muted:#5b6676;--line:#e3e8ef;
+  --acc:#2b59c3;--acc-bg:#eaf0ff;--ok:#0f7b5f;--ok-bg:#e6f6f0;--bad:#b42318;--bad-bg:#fdecea;
+  --gray:#8a94a3;--pt:#7a4f01;--pt-bg:#fff4d6;--pt-line:#f0d58a;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:1500px;margin:0 auto;padding:8px 16px 70px}
+.hero{padding:22px 4px 2px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+.hero h1{font-size:28px;margin:6px 0 6px;line-height:1.3}
+.hero p{color:var(--muted);margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 2px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+.sw.pt{background:var(--pt-bg);border:1px solid var(--pt-line)}
+.sw.memo{background:#eef1f5;border:1px solid #d7dde6}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 24px 14px;margin:16px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sec h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line);line-height:1.3}
+.num{flex:0 0 auto;min-width:40px;height:30px;padding:0 8px;border-radius:9px;background:var(--acc-bg);color:var(--acc);font-size:14px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.pts{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.q{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);column-gap:24px;align-items:start;padding:14px 0 18px;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none;padding-bottom:2px}
+.qmain{min-width:0;background:#f8faff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:11px 14px 13px}
+.qmain.stick{position:sticky;top:10px}
+.qans{min-width:0}
+.qans>:first-child{margin-top:0}
+.qh{display:flex;align-items:baseline;gap:4px 8px;margin:0;flex-wrap:wrap}
+.qno{font-weight:700;color:var(--acc);background:var(--acc-bg);border-radius:7px;padding:1px 8px;font-size:13.5px;line-height:1.7;order:1}
+.qpts{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap;order:2}
+.qt{font-size:12.5px;color:var(--muted);font-weight:600;flex:1 1 100%;order:3;line-height:1.55;margin-top:2px}
+.qstem{font-size:15px;line-height:1.8;margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+.qstem .qopt{display:flex;gap:8px;margin:2px 0;padding-left:2px}
+.qstem .qopt b{flex:0 0 auto;color:var(--acc);font-weight:600}
+.qstem .qsub{display:flex;gap:8px;margin:5px 0 0}
+.qstem .qsub b{flex:0 0 auto;color:var(--acc);font-weight:600}
+.qstem .qeq{font-family:var(--serif);font-size:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;text-align:center;overflow-x:auto}
+.qstem .qnote{color:var(--gray);font-size:13px;margin-top:6px}
+.qstem .blank{display:inline-block;min-width:54px;border-bottom:1.5px solid var(--muted);height:1em;vertical-align:-1px;margin:0 3px}
+.qstem .mat{display:inline-table;vertical-align:middle;margin-left:8px;border-collapse:collapse;font-size:14px;font-family:var(--sans);font-style:normal}
+.qstem .mat td,.qstem .mat th{border:1px solid var(--line);padding:1px 12px;text-align:center;font-weight:500}
+.qstem .mat th{background:#f1f5fb;font-weight:600}
+.qstem .tbl{margin:8px 0 2px;font-size:14px}
+.qstem .qtab{max-width:420px}
+.qstem .qtab td{height:26px}
+.qstem .fig{margin:9px 0 2px;background:#fff}
+@media (max-width:1050px){
+  .q{grid-template-columns:1fr;row-gap:10px;padding:10px 0 14px}
+  .qmain.stick{position:static}
+}
+p{margin:6px 0}
+ul,ol{margin:4px 0 6px 1.35em;padding:0}
+li{margin:3px 0}
+.ans{display:inline-block;background:var(--ok-bg);border:1px solid #bfe6d8;color:var(--ok);font-weight:700;border-radius:8px;padding:2px 10px;margin:4px 0 6px}
+.ans.bad{background:var(--bad-bg);border-color:#f5c2bd;color:var(--bad)}
+.step{display:flex;align-items:flex-start;gap:10px;margin:5px 0;padding:5px 10px;background:#fbfcfe;border:1px solid var(--line);border-radius:9px}
+.step .stxt{flex:1 1 auto;min-width:0}
+.step .spt{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--pt);background:var(--pt-bg);border:1px solid var(--pt-line);border-radius:7px;padding:0 7px;line-height:1.6;white-space:nowrap}
+.spsum{font-size:12.5px;color:var(--muted);text-align:right;margin:4px 2px 2px}
+.memo{color:var(--gray);font-size:13px;line-height:1.65;margin:8px 0 2px;padding:6px 10px;background:#f7f8fa;border-left:3px solid #d7dde6;border-radius:0 8px 8px 0}
+.memo b{font-weight:600}
+.m{font-family:var(--serif);font-style:italic;font-size:1.04em}
+.m .up,.m .rm{font-style:normal}
+.ov{text-decoration:overline}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#eef1f5;padding:0 4px;border-radius:4px}
+.eq{font-family:var(--serif);font-size:16.5px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:7px 0;text-align:center;overflow-x:auto}
+.eq i{font-style:italic}
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;max-width:720px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 9px;text-align:center;vertical-align:middle}
+.tbl th{background:#f1f5fb;font-weight:600}
+.tbl td.l,.tbl th.l{text-align:left}
+.fig{margin:10px 0 6px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px;text-align:center;overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:4px;padding:0 2px 4px}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:680px){
+  .wrap{padding:4px 10px 60px}
+  .hero h1{font-size:22px}
+  .sec{padding:14px 12px 12px;border-radius:13px}
+  .sec h2{font-size:18px}
+  .two{grid-template-columns:1fr}
+  body{font-size:15px}
+  .tbl{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">〈课程名〉 · 期末考试真题</div>
+  <h1>〈卷名〉 · 试卷答案与解析</h1>
+  <p>原卷：<code>试卷/〈卷名〉.pdf</code> ｜ 满分 100 分（题型分值构成）｜ 黑色为标准作答；行末（n）为步骤分；灰色小字为备注。</p>
+  <div class="legend"><span><span class="sw pt"></span>步骤分徽标（n）= n 分</span><span><span class="sw memo"></span>备注：易错点 / 替代解法 / 校验 / 题面说明</span></div>
+</header>
+
+<!-- ============ 一 ============ -->
+<section class="sec">
+  <h2><span class="num">一</span>选择题（多选题）<span class="pts">4×3 = 12 分</span></h2>
+
+  <!-- 选择/填空/判断题示例 -->
+  <div class="q">
+    <div class="qmain">
+      <div class="qh"><span class="qno">1(a)</span><span class="qt">考点短名</span><span class="qpts">3 分</span></div>
+      <div class="qstem">题干……（选项用 <code>div.qopt &gt; b + span</code>；公式用 <code>span.qeq</code>）</div>
+    </div>
+    <div class="qans">
+      <div class="ans">答案：A、D</div>
+      <ul>
+        <li><span class="ok">A ✓</span> ……</li>
+        <li><span class="bad">B ✗</span> ……</li>
+      </ul>
+      <p class="memo"><b>备注：</b>易错点 / 校验……</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 二 ============ -->
+<section class="sec">
+  <h2><span class="num">二</span>解答题<span class="pts">……</span></h2>
+
+  <!-- 计算/证明题示例（按步骤给分：每步 .step，合计 == 题分） -->
+  <div class="q">
+    <div class="qmain">
+      <div class="qh"><span class="qno">4</span><span class="qt">考点短名</span><span class="qpts">10 分</span></div>
+      <div class="qstem">题干……</div>
+    </div>
+    <div class="qans">
+      <div class="step"><div class="stxt"><b>设元与依据：</b>……</div><div class="spt">（2）</div></div>
+      <div class="step"><div class="stxt">第 2 步……</div><div class="spt">（3）</div></div>
+      <div class="step"><div class="stxt">第 3 步……</div><div class="spt">（3）</div></div>
+      <div class="step"><div class="stxt"><b>收尾：</b>…… ▌</div><div class="spt">（2）</div></div>
+      <div class="spsum">步骤分合计：10 分</div>
+      <p class="memo"><b>备注：</b>替代解法 / 校验……</p>
+      <!-- 画图有助理解时必须画内联 SVG（去掉本注释内的示例或改成真的图）；id 前缀带图号唯一 -->
+      <figure class="fig">
+        <svg id="fX1" viewBox="0 0 620 180" role="img" aria-label="示意图">
+          <defs><marker id="mX1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker></defs>
+          <g font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" fill="#1b2430">
+            <rect x="40" y="40" width="140" height="48" rx="10" fill="#eaf0ff" stroke="#2563eb"/>
+            <text x="110" y="69" text-anchor="middle">对象 A</text>
+            <line x1="180" y1="64" x2="260" y2="64" stroke="#5b6676" stroke-width="1.5" marker-end="url(#mX1)"/>
+            <rect x="260" y="40" width="140" height="48" rx="10" fill="#e6f6f0" stroke="#0f7b5f"/>
+            <text x="330" y="69" text-anchor="middle">对象 B</text>
+            <text x="310" y="130" text-anchor="middle" fill="#5b6676">图注：说明这张图在讲什么</text>
+          </g>
+        </svg>
+        <figcaption>图 X-1　示例图（替换为真实示意图，编号按卷连续，正文用「图 X-N」引用）</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+  function fit(){
+    var h = window.innerHeight || 800;
+    var els = document.querySelectorAll('.qmain');
+    for (var i = 0; i < els.length; i++) els[i].classList.toggle('stick', els[i].offsetHeight + 20 < h);
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
+</body>
+</html>

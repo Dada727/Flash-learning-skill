@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- 教学 HTML 模板（来自「数理逻辑与图论」课件HTML 第X章 页面）。
+     复制后替换：<title> 与 .kicker 里的「课程名 / 第X章 / 章名」；
+     样式能复用就不改，确需新增 CSS 只能追加在 </style> 前并加 /* chX additions */ 注释。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第X章 章名 · 课程名</title>
+<style>
+:root{
+  --bg:#f5f7fb;--card:#fff;--ink:#1b2430;--muted:#5b6676;--line:#e3e8ef;
+  --acc:#2b59c3;--acc-bg:#eaf0ff;--ok:#0f7b5f;--ok-bg:#e6f6f0;
+  --warn:#9a5b06;--warn-bg:#fef5e3;--bad:#b42318;--bad-bg:#fdeceb;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.3}
+.topnav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navwrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:thin}
+.pill{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.pill:hover{background:var(--acc-bg);color:var(--acc)}
+.pill.home{font-weight:700;color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:8px 16px 90px}
+.hero{padding:24px 4px 2px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+.hero h1{font-size:30px;margin:6px 0 6px}
+.hero p{color:var(--muted);margin:6px 0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px 16px;margin:18px 0;box-shadow:0 1px 2px rgba(16,24,40,.04);scroll-margin-top:60px}
+.sec h2{font-size:21px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.num{flex:0 0 auto;min-width:44px;height:30px;padding:0 8px;border-radius:9px;background:var(--acc-bg);color:var(--acc);font-size:14px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+h3{font-size:16.5px;margin:16px 0 6px;color:#24324a}
+p{margin:8px 0}
+ul,ol{margin:6px 0 6px 1.25em;padding:0}
+li{margin:4px 0}
+.f{font-family:var(--serif);font-style:italic;font-size:1.06em;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#f1f4f9;border-radius:5px;padding:1px 5px}
+.tip,.warnbox,.errbox{border-radius:12px;padding:9px 14px;margin:10px 0;font-size:14.5px}
+.tip{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.warnbox{background:var(--warn-bg);border-left:4px solid var(--warn)}
+.errbox{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:#f1f5fb;font-weight:600}
+.tbl td.c,.tbl th.c{text-align:center}
+.tblwrap{overflow-x:auto}
+details.qa{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:10px 0}
+details.qa>summary{cursor:pointer;padding:10px 2px 10px 22px;font-weight:600;list-style:none;min-height:40px;position:relative}
+details.qa>summary::before{content:"▸";color:var(--acc);transition:transform .15s;position:absolute;left:2px;top:12px;line-height:1}
+details.qa[open]>summary::before{transform:rotate(90deg)}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa .ans{padding:2px 0 12px;border-top:1px dashed var(--line)}
+details.qa .ans>*:first-child{margin-top:8px}
+.why{color:var(--muted);font-size:14px}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--acc-bg);color:var(--acc);font-weight:600;vertical-align:2px}
+.badge.w{background:var(--warn-bg);color:var(--warn)}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer}
+.btn:hover{border-color:#b9c6dd}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.pri:hover{background:#244bb0}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn:focus-visible,.pill:focus-visible,select:focus-visible,summary:focus-visible,input[type=range]:focus-visible,.bit:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.sb{justify-content:space-between}
+.hint{color:var(--muted);font-size:14px;margin:6px 0}
+.tool{background:#fbfcfe;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.tool>svg,.tool svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.card h4{margin:0 0 6px;font-size:15.5px}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.mut{color:var(--muted)}
+.statebox{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px;font-size:14.5px;line-height:1.9}
+.eq{font-family:var(--serif);font-style:italic;font-size:17px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;word-break:break-word}
+select.sel{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14.5px;background:#fff;max-width:100%}
+label.rng{display:flex;align-items:center;gap:8px;font-size:14.5px;width:100%}
+label.rng input[type=range]{flex:1;min-height:40px}
+label.rng b{min-width:78px;text-align:right;font-variant-numeric:tabular-nums}
+.bit{min-width:44px;min-height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;padding:0 10px}
+.bit.on{background:#e8f0ff;border-color:#2563eb;color:#1d4ed8}
+.stepchip{display:inline-block;border:1.5px solid var(--line);border-radius:8px;padding:2px 7px;margin:2px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace;background:#fff}
+.stepchip.hot{border-color:#2563eb;background:#e8f0ff;color:#1d4ed8;font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:26px 0 0;flex-wrap:wrap}
+.pager a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--acc);font-weight:600;font-size:15px}
+.pager a:hover{background:var(--acc-bg)}
+@media (max-width:640px){
+  .wrap{padding:4px 10px 70px}
+  .hero h1{font-size:24px}
+  .sec{padding:15px 13px 12px;border-radius:13px}
+  .sec h2{font-size:18.5px}
+  .grid2{grid-template-columns:1fr}
+  .tbl{font-size:14px}
+  body{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* v4 figures & layout */
+.fig{margin:12px 0 6px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:10px 12px 2px;text-align:center}
+.fig svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:4px;padding:0 2px 6px;text-align:center}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:14px;line-height:1.6}
+.flow span{background:var(--acc-bg);color:var(--acc);border-radius:8px;padding:3px 10px;font-weight:600}
+.flow i{color:var(--muted);font-style:normal;font-weight:700}
+.sec{padding-bottom:18px}
+.sec h2{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#fafbfe}
+details.qa[open]{border-color:#c7d3ea}
+details.qa>summary:hover{color:var(--acc)}
+
+.eq{overflow-x:auto}
+@media (max-width:640px){.f{white-space:normal;overflow-wrap:anywhere}.sec{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="本章导航"><div class="navwrap">
+  <a class="pill home" href="index.html">目录</a>
+  <!-- 每个 section 一个 pill，例如：<a class="pill" href="#s1">1.1 命题</a> -->
+</div></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">课程名 · 第 X 章</div>
+  <h1>章节标题</h1>
+  <p>一段主旨：本章讲什么、怎么考、怎么用本页。</p>
+</header>
+
+<!-- 每个知识点一节：<section class="sec" id="s1"><h2><span class="num">1.1</span>标题</h2> … </section> -->
+
+<div class="pager">
+  <a href="index.html">← 返回目录</a>
+  <a href="第X章.html">下一章 →</a>
+</div>
+</div>
+</body>
+</html>
